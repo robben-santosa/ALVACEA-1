@@ -18,7 +18,7 @@ Alvacea adalah konsep brand *green cosmetics* asal Bandung yang menjual deodoran
 | Halaman | Fungsi |
 | --- | --- |
 | **Beranda** | Memperkenalkan produk, manfaat, perbandingan, racikan favorit, ulasan, dan FAQ |
-| **Custom Produk** | Konfigurator interaktif: pilih basis, ekstrak herbal, aroma, dan botol dengan harga langsung terupdate |
+| **Custom Produk** | Konfigurator interaktif: pilih varian wangi, ukuran kemasan, dan tambahan gliserin dengan harga langsung terupdate |
 | **Forum** | Komunitas co-creation: review, tips, ide produk, dan tanya jawab |
 
 Semua ilustrasi (botol, daun, ikon) digambar manual sebagai inline SVG — tidak ada stock photo maupun gambar hasil AI.
@@ -35,23 +35,24 @@ Semua ilustrasi (botol, daun, ikon) digambar manual sebagai inline SVG — tidak
 
 ### Beranda
 - Hero dengan ilustrasi botol SVG, animasi float, dan blob organik
-- Strip marquee benefit (hemat, aman kulit sensitif, anti noda kuning, refillable)
+- Strip marquee benefit (hemat, aman kulit sensitif, anti noda kuning, 4 varian wangi)
 - 4 kartu manfaat dengan ikon berwarna dan nomor urut
 - Tabel perbandingan **Alvacea vs deodoran biasa** (6 aspek)
 - Alur 3 langkah "Cara Kerja" dengan garis penghubung
-- 3 kartu ekstrak herbal
-- **Racikan favorit** — 3 preset produk lengkap dengan harga
+- 4 kartu varian aroma (Vanilla, Ocean, Lemon, Jasmine)
+- **Racikan favorit** — 4 preset produk lengkap dengan harga
 - Band statistik gelap (12.400+ botol, rating 4,9, dll.)
 - Ulasan pelanggan + ringkasan rating + strip media
 - **FAQ accordion** interaktif
 
 ### Custom Produk
 - **Step rail sticky** yang menandai langkah mana yang sudah diisi
-- 4 grup opsi: basis (single), ekstrak (multi-select), aroma (single), botol (single)
-- Opsi "Tanpa ekstrak" yang otomatis membatalkan pilihan lain
-- Slider intensitas aroma dengan label dinamis (Sangat Ringan → Sangat Kuat)
-- Panel ringkasan sticky: nama racikan, rincian, total harga real-time, progress 4/4
-- **Preview botol berubah warna** mengikuti ekstrak yang dipilih
+- 3 grup opsi: varian (single), ukuran (single), gliserin (single)
+- 4 varian wangi: Vanilla, Ocean, Lemon, Jasmine
+- 2 ukuran kemasan: 30 ml dan 60 ml
+- Gliserin opsional +Rp2.000 untuk kulit yang mudah iritasi
+- Panel ringkasan sticky: nama racikan, rincian, total harga real-time, progress 3/3
+- **Preview botol berubah warna** mengikuti varian yang dipilih
 - Toast konfirmasi saat menambahkan ke keranjang
 
 ### Forum
@@ -182,16 +183,20 @@ Lalu buka <http://localhost:8099>.
 }
 ```
 
-**Ubah harga dasar** — di `js/custom.js`:
+**Ubah harga** — nilai awal pilihan ada di `js/custom.js`:
 
 ```js
-const BASE_PRICE = 49000;
+const state = {
+  varian:   { label: 'Vanilla',        price: 0,    tone: 'vanilla' },
+  ukuran:   { label: '30 ml',          price: 8000 },
+  gliserin: { label: 'Tanpa gliserin', price: 0 }
+};
 ```
 
 **Ubah harga per opsi** — atribut `data-price` pada tombol opsi di `custom.html`:
 
 ```html
-<button class="option" data-value="Daun Mint" data-price="5000">
+<button class="option" data-value="60 ml" data-price="13000">
 ```
 
 **Ganti logo** — timpa file `assets/logo-mark.svg` dengan logomu (format SVG, disarankan rasio 1:1), atau ubah `src` pada elemen berikut di ketiga halaman:
@@ -206,15 +211,14 @@ Warna wordmark "ALVACEA" diatur lewat token `--navy` di `css/style.css`.
 
 Rincian harga saat ini:
 
-| Komponen | Tambahan |
+| Komponen | Harga |
 | --- | --- |
-| Basis Tawas Murni | Rp0 |
-| Basis Tawas + Aloe Vera | +Rp6.000 |
-| Ekstrak (per pilihan) | +Rp5.000 |
-| Aroma Mint Segar / Herbal Campur | +Rp4.000 |
-| Botol 60 ml | +Rp3.000 |
-| Paket 2 Botol | +Rp25.000 |
-| Paket Isi Ulang | +Rp15.000 |
+| Varian (Vanilla / Ocean / Lemon / Jasmine) | Termasuk |
+| Kemasan 30 ml | Rp8.000 |
+| Kemasan 60 ml | Rp13.000 |
+| Tambahan gliserin | +Rp2.000 |
+| **30 ml + gliserin** | **Rp10.000** |
+| **60 ml + gliserin** | **Rp15.000** |
 
 > **Tips:** kalau kamu mengubah `style.css` atau file JS, naikkan angka versi di tag `<link>`/`<script>` (mis. `style.css?v=6` → `?v=7`) supaya browser tidak memakai cache lama.
 
